@@ -1,0 +1,10 @@
+{"timestamp": "2025-12-22 21:58:02", "action": "task_created", "task_id": "1", "summary": "Gorev olusturuldu: dsfsd"}
+{"timestamp": "2025-12-22 21:59:00", "action": "task_created", "task_id": "2", "summary": "Gorev olusturuldu: spor"}
+{"timestamp": "2025-12-22 21:59:39", "action": "task_updated", "task_id": "1", "summary": "Gorev guncellendi: ders"}
+{"timestamp": "2025-12-22 21:59:59", "action": "task_deleted", "task_id": "1", "summary": "Gorev silindi: ders"}
+{"timestamp": "2025-12-22 22:00:18", "action": "task_status_changed", "task_id": "2", "summary": "Durum degisti: completed"}
+{"timestamp": "2025-12-22 22:01:40", "action": "task_created", "task_id": "3", "summary": "Gorev olusturuldu: hediye"}
+{"timestamp": "2025-12-22 22:02:53", "action": "task_updated", "task_id": "3", "summary": "Gorev guncellendi: hediye"}
+{"timestamp": "2025-12-22 22:05:05", "action": "task_updated", "task_id": "3", "summary": "Gorev guncellendi: hediye"}
+{"timestamp": "2025-12-22 22:05:51", "action": "task_updated", "task_id": "3", "summary": "Gorev guncellendi: hediye"}
+{"timestamp": "2025-12-22 22:11:26", "action": "task_updated", "task_id": "3", "summary": "Gorev guncellendi: hediye"}
