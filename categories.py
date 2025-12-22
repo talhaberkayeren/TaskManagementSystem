@@ -40,17 +40,17 @@ def save_categories(path, categories):
 def add_category(categories, category_data):
     name = category_data.get('name', '').strip()
     if not name:
-        raise ValueError("Kategori adi gerekli")
+        raise ValueError("Category name is required")
     
     for cat in categories:
         if cat.get('name') == name:
-            raise ValueError(f"'{name}' adli kategori zaten var")
+            raise ValueError(f"Category '{name}' already exists")
     
     category = {
         'id': get_next_category_id(categories),
         'name': name,
         'description': category_data.get('description', ''),
-        'color': category_data.get('color', 'beyaz'),
+        'color': category_data.get('color', 'white'),
         'default_priority': category_data.get('default_priority', 'Medium'),
         'created_at': category_data.get('created_at', '')
     }
@@ -65,14 +65,14 @@ def add_category(categories, category_data):
 def update_category(categories, category_id, updates):
     category = find_category_by_id(categories, category_id)
     if not category:
-        raise ValueError(f"ID {category_id} ile kategori bulunamadi")
+        raise ValueError(f"Category with ID {category_id} not found")
     
     if 'name' in updates:
         new_name = updates['name'].strip()
         if new_name != category['name']:
             for cat in categories:
                 if cat.get('name') == new_name and cat.get('id') != category_id:
-                    raise ValueError(f"'{new_name}' adli kategori zaten var")
+                    raise ValueError(f"Category name '{new_name}' already exists")
             category['name'] = new_name
     
     allowed_fields = ['description', 'color', 'default_priority']
@@ -101,9 +101,9 @@ def delete_category(categories, category_id, tasks):
     
     if len(tasks_using_category) > 0:
         raise ValueError(
-            f"'{category_name}' kategorisi silinemez: "
-            f"{len(tasks_using_category)} gorev hala kullaniyor. "
-            f"Once gorevleri yeniden atayin."
+            f"Cannot delete category '{category_name}': "
+            f"{len(tasks_using_category)} task(s) still use it. "
+            f"Reassign tasks first."
         )
     
     categories.remove(category)

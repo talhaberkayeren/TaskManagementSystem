@@ -14,7 +14,7 @@ def load_state(base_dir):
             with open(tasks_path, 'r', encoding='utf-8') as f:
                 tasks = json.load(f)
                 if not validate_task_schema(tasks):
-                    raise ValueError("Gecersiz gorev yapisi")
+                    raise ValueError("Invalid task schema")
         except:
             backup_path = os.path.join("backups", "tasks.json")
             if os.path.exists(backup_path):

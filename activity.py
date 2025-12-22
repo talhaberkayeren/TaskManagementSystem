@@ -60,7 +60,7 @@ def productivity_stats(tasks, activity_log):
         elif status == 'in_progress':
             stats['in_progress_tasks'] += 1
         
-        category = task.get('category', 'Kategorisiz')
+        category = task.get('category', 'Uncategorized')
         if status == 'completed':
             if category not in stats['category_trends']:
                 stats['category_trends'][category] = 0

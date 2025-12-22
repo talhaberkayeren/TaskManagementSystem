@@ -25,7 +25,7 @@ def create_task(tasks, task_data):
     
     task = {
         'id': task_id,
-        'title': task_data.get('title', 'Basliksiz Gorev'),
+        'title': task_data.get('title', 'Untitled Task'),
         'description': task_data.get('description', ''),
         'category': task_data.get('category', ''),
         'priority': task_data.get('priority', 'Medium'),
@@ -50,7 +50,7 @@ def create_task(tasks, task_data):
 def update_task(tasks, task_id, updates):
     task = find_task_by_id(tasks, task_id)
     if not task:
-        raise ValueError(f"ID {task_id} ile gorev bulunamadi")
+        raise ValueError(f"Task with ID {task_id} not found")
     
     allowed_fields = ['title', 'description', 'category', 'priority', 
                      'status', 'due_date', 'subtasks']
@@ -80,11 +80,11 @@ def delete_task(tasks, task_id):
 
 def mark_task_status(tasks, task_id, status):
     if status not in ['pending', 'in_progress', 'completed', 'archived']:
-        raise ValueError(f"Gecersiz durum: {status}")
+        raise ValueError(f"Invalid status: {status}")
     
     task = find_task_by_id(tasks, task_id)
     if not task:
-        raise ValueError(f"ID {task_id} ile gorev bulunamadi")
+        raise ValueError(f"Task with ID {task_id} not found")
     
     old_status = task.get('status', 'pending')
     task['status'] = status
@@ -101,14 +101,14 @@ def mark_task_status(tasks, task_id, status):
 def add_subtask(tasks, task_id, subtask_data):
     task = find_task_by_id(tasks, task_id)
     if not task:
-        raise ValueError(f"ID {task_id} ile gorev bulunamadi")
+        raise ValueError(f"Task with ID {task_id} not found")
     
     if 'subtasks' not in task:
         task['subtasks'] = []
     
     subtask = {
         'id': str(len(task['subtasks']) + 1),
-        'title': subtask_data.get('title', 'Basliksiz Alt Gorev'),
+        'title': subtask_data.get('title', 'Untitled Subtask'),
         'description': subtask_data.get('description', ''),
         'status': subtask_data.get('status', 'pending'),
         'created_at': get_current_date()
@@ -200,7 +200,7 @@ def summarize_by_category(tasks):
     summary = {}
     
     for task in tasks:
-        category = task.get('category', 'Kategorisiz')
+        category = task.get('category', 'Uncategorized')
         
         if category not in summary:
             summary[category] = {
